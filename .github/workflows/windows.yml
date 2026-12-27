@@ -1,0 +1,30 @@
+name: Verify Ekran Modu updater on Windows
+on:
+  push:
+    branches: [build/ekranmod-windows-check-1.2.0]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build disposable test client reporting v1.0.0
+        shell: pwsh
+        run: |
+          'ziglang==0.14.1 --hash=sha256:e4f7e089a44d5ce34181853a90cdb8456e63c6640f5d44b844a117055326c375' > zig.txt
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r zig.txt --target "$env:RUNNER_TEMP\compiler"
+          $env:Path = "$env:RUNNER_TEMP\compiler\ziglang;$env:Path"
+          (Get-Content -Raw src/data.hpp).Replace('currentVersion{1,2,0}','currentVersion{1,0,0}') | Set-Content -NoNewline src/data.hpp
+          zig c++ -target x86_64-windows-gnu -std=c++17 -Os -DUNICODE -D_UNICODE -DNOMINMAX tests/live.cpp src/data.cpp src/system.cpp -lwinhttp -lbcrypt -lversion -lshell32 -luser32 -o "Update Test.exe"
+      - name: Check public Releases and verify download, tamper rejection and installation
+        shell: pwsh
+        run: |
+          $before = (Get-FileHash '.\Update Test.exe').Hash
+          & '.\Update Test.exe'
+          if ($LASTEXITCODE -ne 0) { throw "Client test failed $LASTEXITCODE" }
+          if ((Get-FileHash '.\Update Test.exe.v1.0.0.bak').Hash -ne $before) { throw 'Backup mismatch' }
+          if ((Get-FileHash '.\Update Test.exe').Hash -ne '66eea54751ab11d0f770008a3f2e82860eb682ed1f650ea93b03fd1997eb1016') { throw 'Installed file mismatch' }
