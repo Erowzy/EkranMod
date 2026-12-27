@@ -2,6 +2,10 @@
 
 Ekran Modu, Windows masaüstü çözünürlüğünü ve AMD Radeon doygunluğunu birlikte değiştirir. Profili tek bir monitöre veya bağlı tüm monitörlere uygulayabilirsin.
 
+**[Windows için indir · EkranModu.exe (64 bit)](https://github.com/Erowzy/EkranMod/releases/download/v1.1.0/EkranModu.exe)** · [v1.1.0 sürüm notları](https://github.com/Erowzy/EkranMod/releases/tag/v1.1.0)
+
+Kurulum gerekmez. Önceki sürüm açıksa kapat ve indirdiğin `EkranModu.exe` dosyasını çalıştır.
+
 ![Ekran Modu v1.1 menüsünde monitör seçimi ve iki ekran profili](docs/ekran-modu.png)
 
 | Menü | Çözünürlük | AMD doygunluğu |
@@ -17,11 +21,11 @@ Ekran Modu, Windows masaüstü çözünürlüğünü ve AMD Radeon doygunluğunu
 - AMD ADLX desteği olan bir Radeon sürücüsü ve doygunluk ayarını destekleyen bir ekran
 - Seçilen çözünürlüğün Windows ekran modları arasında bulunması
 
-[Derleme adımlarını](#derleme) tamamladıktan sonra `build/EkranModu.exe` dosyasını çalıştır. Kurulum gerekmez.
+Uygulamayı kaynak kodundan oluşturmak için [derleme adımlarını](#derleme) izleyebilirsin.
 
 ## v1.1 değişikliği
 
-Önceki sürümü kapattıktan sonra yeni dosyayı aç. Sol üstte **v1.1** görünür. Uygulama, Windows ve AMD listelerinde yalnızca bir kez geçen monitör adını eşleştirir. Gerekirse Windows ekran kaynağını veya masaüstü konumunu kontrol eder. AMD ekran türünü okuyamadığında veya aynı ekranı iki kez bildirdiğinde artık doğrudan yansıtma uyarısı vermez. Eşleştirme belirsiz kaldığında ayarlar değiştirilmez.
+Sol üstte **v1.1** görünür. Uygulama, Windows ve AMD listelerinde yalnızca bir kez geçen monitör adını eşleştirir. Gerekirse Windows ekran kaynağını veya masaüstü konumunu kontrol eder. AMD ekran türünü okuyamadığında veya aynı ekranı iki kez bildirdiğinde artık doğrudan yansıtma uyarısı vermez. Eşleştirme belirsiz kaldığında ayarlar değiştirilmez.
 
 ## Kullanım
 
