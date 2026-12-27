@@ -6,8 +6,8 @@ using namespace ekran;
 using tests::Fake;
 const vector<wstring> both{L"a",L"b"};
 int main() {
-    static_assert(game.width==1440 && game.height==1080 && game.saturation==150);
-    static_assert(reset.width==1920 && reset.height==1080 && reset.saturation==100);
+    assert(game.width==1440 && game.height==1080 && game.saturation==150);
+    assert(reset.width==1920 && reset.height==1080 && reset.saturation==100);
     {
         Fake f; Switch tx(f);
         assert(tx.apply({L"b"},game).empty() && tx.pending());
@@ -77,6 +77,15 @@ int main() {
         choices.push_back({1440,1080,120});
         assert(chooseMode(m,game,choices)->hz==120);
         assert(!chooseMode(m,game,{}));
+    }
+    {
+        Fake f; Switch tx(f);
+        Profile p{L"Film",1920,1080,0,60};
+        assert(tx.apply(both,p).empty() && tx.pending());
+        for (auto& s:f.list) assert(s.matches(p) && s.mode.hz==60);
+        assert(tx.rollback() && f.list[0].mode.hz==144 && f.list[1].mode.hz==75);
+        p.hz=165;
+        assert(!tx.apply(both,p).empty() && !tx.pending());
     }
     std::cout<<"All profile, monitor, failure and rollback tests passed.\n";
 }

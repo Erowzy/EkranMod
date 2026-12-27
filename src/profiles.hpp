@@ -11,16 +11,18 @@ using std::vector;
 using std::to_wstring;
 
 struct Profile {
-    const wchar_t* title;
+    wstring title;
     int width, height, saturation;
+    int hz = 0; // 0 preserves the current rate when possible.
+    bool neon = false;
 };
-constexpr Profile reset{L"Sıfırla", 1920, 1080, 100};
-constexpr Profile game{L"Game Settings", 1440, 1080, 150};
+inline const Profile reset{L"Sıfırla", 1920, 1080, 100};
+inline const Profile game{L"Game Settings", 1440, 1080, 150, 0, true};
 
 struct Mode {
     int width = 0, height = 0, hz = 0, bpp = 32;
     bool interlaced = false;
-    bool matches(const Profile& p) const { return width == p.width && height == p.height; }
+    bool matches(const Profile& p) const { return width == p.width && height == p.height && (!p.hz || hz == p.hz); }
     bool operator==(const Mode& m) const {
         return width == m.width && height == m.height && hz == m.hz &&
                bpp == m.bpp && interlaced == m.interlaced;
@@ -142,7 +144,7 @@ public:
             if (!s->color.supports(p.saturation))
                 return label + L"AMD sürücüsü bu doygunluk değerini desteklemiyor.";
             auto target = chooseMode(s->mode, p, s->mode.matches(p) ? vector<Mode>{} : device.modes(key));
-            if (!target) return label + dimensions(p.width, p.height) +
+            if (!target) return label + dimensions(p.width, p.height) + (p.hz ? L" / " + to_wstring(p.hz) + L" Hz" : L"") +
                 L" listede yok. Monitör destekliyorsa AMD Software üzerinden özel çözünürlük ekle.";
             if (!s->mode.matches(p)) {
                 auto err = device.setMode(key, *target, true);
