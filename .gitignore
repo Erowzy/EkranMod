@@ -1,0 +1,19 @@
+# Build output
+/build/
+/test
+*.exe
+*.o
+*.obj
+*.pdb
+*.res
+*.zip
+.zig-cache/
+zig-out/
+
+# Local editor and OS files
+.vs/
+.idea/
+.vscode/
+*.user
+.DS_Store
+Thumbs.db

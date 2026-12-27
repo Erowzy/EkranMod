@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p build
+zig rc /c 65001 app.rc build/app.res
+zig c++ -target x86_64-windows-gnu -std=c++17 -Os -DUNICODE -D_UNICODE -DNOMINMAX \
+    -isystem third_party/adlx -municode -Wl,--subsystem,windows -s \
+    src/main.cpp src/display.cpp build/app.res -lgdiplus -lgdi32 -luser32 -o build/EkranModu.exe
